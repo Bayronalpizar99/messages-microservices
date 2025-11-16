@@ -373,6 +373,8 @@ async def mark_conversation_read(conversation_id: int, user_id: str = None, db: 
                 "count": result
             }
             import anyio
+import utils.transport
+import utils.session
             await anyio.from_thread.run(manager.broadcast, conversation_id, payload)
         
         return {
